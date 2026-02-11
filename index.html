@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+}
+
+/* Background */
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:90%;
+border:none;
+z-index:1;
+}
+
+/* Injector box */
+.injector{
+position:fixed;
+top:120px;
+left:40px;
+width:260px;
+background:linear-gradient(180deg,#1c4f88,#071a34);
+border-radius:12px;
+box-shadow:0 0 25px #00aaff;
+color:white;
+z-index:999;
+}
+
+.header{
+padding:8px;
+font-weight:bold;
+text-align:center;
+background:linear-gradient(90deg,#2a6bb3,#0b2b55);
+border-radius:12px 12px 0 0;
+cursor:move;
+}
+
+.content{
+padding:12px;
+text-align:center;
+}
+
+.target{
+color:#00ffaa;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.result{
+border:1px solid #00aaff;
+border-radius:10px;
+padding:12px;
+font-size:24px;
+font-weight:bold;
+color:#ffd400;
+margin-bottom:10px;
+}
+
+.editable{
+outline:none;
+}
+
+.info{
+display:flex;
+justify-content:space-between;
+font-size:12px;
+margin-bottom:6px;
+}
+
+.btn{
+background:linear-gradient(180deg,#3b8cff,#1e5fe0);
+padding:10px;
+border-radius:10px;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background site -->
+<iframe class="bg" src="https://www.tashanwin27.com/#/"></iframe>
+
+<div class="injector" id="dragBox">
+
+<div class="header" id="dragHeader">
+MAGIC TOOL
+</div>
+
+<div class="content">
+
+<div class="target">TARGET SECURED</div>
+
+<div class="result editable" contenteditable="true">
+SMALL 0
+</div>
+
+<div class="info">
+<span>PERIOD:</span>
+<span class="editable" contenteditable="true">0569</span>
+</div>
+
+<div class="info">
+<span>LEVEL:</span>
+<span class="editable" contenteditable="true">1X</span>
+</div>
+
+<div class="btn">NEXT SYNC</div>
+
+</div>
+</div>
+
+<script>
+
+/* DRAG MOVE (mobile + pc) */
+let box=document.getElementById("dragBox");
+let header=document.getElementById("dragHeader");
+
+let offsetX=0,offsetY=0,isDown=false;
+
+header.addEventListener("mousedown",startDrag);
+header.addEventListener("touchstart",startDrag);
+
+function startDrag(e){
+isDown=true;
+let evt=e.touches?e.touches[0]:e;
+offsetX=evt.clientX-box.offsetLeft;
+offsetY=evt.clientY-box.offsetTop;
+}
+
+document.addEventListener("mousemove",drag);
+document.addEventListener("touchmove",drag);
+
+function drag(e){
+if(!isDown)return;
+let evt=e.touches?e.touches[0]:e;
+box.style.left=(evt.clientX-offsetX)+"px";
+box.style.top=(evt.clientY-offsetY)+"px";
+}
+
+document.addEventListener("mouseup",()=>isDown=false);
+document.addEventListener("touchend",()=>isDown=false);
+
+</script>
+
+</body>
+</html>
